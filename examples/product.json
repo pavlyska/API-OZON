@@ -1,0 +1,50 @@
+{
+  "source": "html",
+  "title": "Тетрадь в клетку",
+  "links": {},
+  "items": [],
+  "product": {
+    "sku": "123456",
+    "url": "https://www.ozon.ru/product/123456/",
+    "name": "Тетрадь в клетку",
+    "description": null,
+    "brand": null,
+    "price": 89,
+    "price_text": null,
+    "currency": "RUB",
+    "availability": null,
+    "seller": null,
+    "images": [],
+    "attributes": {
+      "Листов": "48"
+    },
+    "rating": null,
+    "reviews": [],
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": 89,
+        "priceCurrency": "RUB"
+      }
+    ],
+    "breadcrumbs": [],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Тетрадь в клетку",
+      "sku": "123456",
+      "additionalProperty": [
+        {
+          "name": "Листов",
+          "value": "48"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": 89,
+        "priceCurrency": "RUB"
+      }
+    },
+    "sections": {}
+  }
+}

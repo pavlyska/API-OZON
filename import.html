@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API OZON · Импорт HTML</title>
+<style>body{margin:8vh auto;padding:0 6%;max-width:860px;background:#f4f7fc;color:#17233b;font:17px/1.55 system-ui}a{color:#1456d9}section,pre{background:white;padding:26px;border-radius:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}button,::file-selector-button{background:#1456d9;color:white;font:inherit;padding:10px 16px;border:0;border-radius:10px;cursor:pointer}input{max-width:100%}button:disabled{opacity:.45}</style>
+<a href="/docs">← Методы API</a><h1>API OZON · Из HTML в JSON</h1>
+<section>Откройте публичную карточку или список товаров без входа в аккаунт. Дождитесь загрузки нужных разделов и сохраните страницу через Ctrl+S в формате HTML.
+<p>Файл до 12 МБ обрабатывается локально. Скрипты со страницы не запускаются.</p>
+<input type="file" id="file" accept=".htm,.html"><button disabled id="save">Скачать JSON</button></section>
+<pre id="out" aria-live="polite">Здесь появятся данные страницы.</pre>
+<script>
+const input=document.querySelector('#file'), box=document.querySelector('#out'), btn=document.querySelector('#save');
+input.onchange=async()=>{
+ btn.disabled=true;
+ const file=input.files[0];
+ if(!file)return;
+ if(file.size>12582912){box.textContent='Файл больше 12 МБ';return}
+ input.disabled=true;
+ box.textContent='Читаю страницу…';
+ try{
+ const r=await fetch('/parse',{method:'POST',headers:{'Content-Type':'text/html'},body:file});
+ const data=await r.json();
+ box.textContent=r.ok?JSON.stringify(data,null,2):data.detail;
+ btn.disabled=!r.ok;
+ }catch{box.textContent='Ошибка связи с локальным API'}finally{input.disabled=false}
+};
+btn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.textContent],{type:'application/json'}));a.download='ozon.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>

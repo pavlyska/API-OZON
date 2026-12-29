@@ -1,0 +1,21 @@
+{
+  "source": "html",
+  "title": "Канцтовары",
+  "links": {},
+  "items": [
+    {
+      "sku": "123456",
+      "url": "https://www.ozon.ru/product/123456/",
+      "name": "Тетрадь в клетку",
+      "text": "Тетрадь в клетку 89 ₽",
+      "price": 89.0
+    },
+    {
+      "sku": "234567",
+      "url": "https://www.ozon.ru/product/234567/",
+      "name": "Синяя ручка",
+      "text": "Синяя ручка 45 ₽",
+      "price": 45.0
+    }
+  ]
+}
